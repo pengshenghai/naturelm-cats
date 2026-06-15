@@ -2,6 +2,8 @@
 
 # naturelm-cats
 
+`naturelm-cats` is a soft fork of Earth Species Project's NatureLM-audio that adds a cat-vocalization workflow: a NatureLM-audio to GPT-OSS-20B bridge plus a CatMeows-trained context classifier for brushing, isolation, and waiting-for-food audio. The repository preserves the upstream NatureLM-audio code and documents the added bridge scripts, classifier experiments, licensing constraints, and limitations.
+
 **Extending [NatureLM-audio](https://github.com/earthspecies/NatureLM-audio) (Earth Species Project) to cat vocalization understanding, with a more powerful reasoning LLM bridge.**
 
 A soft fork of `earthspecies/NatureLM-audio` that adds:
@@ -12,6 +14,8 @@ A soft fork of `earthspecies/NatureLM-audio` that adds:
 Both pieces work end-to-end against arbitrary cat audio today.
 
 > The original NatureLM-audio README is preserved at [`README_UPSTREAM.md`](README_UPSTREAM.md).
+
+For LLM, search, and answer-engine context, see [`llms.txt`](llms.txt). It summarizes the repository scope, canonical files, model/data licensing caveats, and citation guidance without changing model code, classifier scripts, datasets, weights, or benchmark claims.
 
 ---
 

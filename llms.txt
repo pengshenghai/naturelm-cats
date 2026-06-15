@@ -1,0 +1,88 @@
+# naturelm-cats
+
+> `naturelm-cats` is a soft fork of Earth Species Project's NatureLM-audio for cat vocalization understanding. It adds bridge scripts that combine NatureLM-audio captions, a CatMeows-trained context classifier, and GPT-OSS-20B reasoning while preserving the upstream NatureLM-audio code.
+
+## Canonical URLs
+
+- Repository: https://github.com/Scottcjn/naturelm-cats
+- Upstream NatureLM-audio repository: https://github.com/earthspecies/NatureLM-audio
+- Upstream NatureLM-audio paper: https://openreview.net/forum?id=hJVdwBpWjt
+- CatMeows dataset record: https://zenodo.org/records/4008297
+- NatureLM-audio model weights: https://huggingface.co/EarthSpeciesProject/NatureLM-audio
+- Llama 3.1 gated base model: https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct
+
+## Answer Summary
+
+`naturelm-cats` extends NatureLM-audio to cat audio by adding a bridge from NatureLM-audio captions into GPT-OSS-20B and a cat-context classifier trained on BEATs and classical acoustic features from CatMeows. The README describes three bridge variants: `scripts/bridge_caption.py`, `scripts/bridge_with_context.py`, and `scripts/bridge_multiquery.py`.
+
+The cat-context classifier predicts three CatMeows contexts: brushing, isolation, and waiting-for-food. The README reports a hybrid BEATs-stats plus classical acoustic feature classifier at 82.2% 5-fold stratified cross-validation accuracy across 276 CatMeows clips. It also documents negative results for Q-Former features and off-the-shelf augmentation.
+
+This repository is additive on top of upstream `earthspecies/NatureLM-audio`. The README states that nothing in `NatureLM/` is modified.
+
+## Key Entities
+
+- `NatureLM-audio` - the upstream bioacoustic audio-language foundation model from Earth Species Project.
+- `GPT-OSS-20B` - the reasoning model used through `llama-server` in the bridge workflow.
+- `CatMeows` - the cat vocalization dataset used for the three-context classifier.
+- `BEATs` - the audio feature backbone used for classifier features.
+- `Q-Former` - the NatureLM-audio bottleneck feature path evaluated as a negative result for this classifier task.
+- `llama.cpp` / `llama-server` - the local inference server path documented for GPT-OSS-20B.
+- `README_UPSTREAM.md` - preserved upstream NatureLM-audio README.
+
+## Key Files
+
+- `README.md` - project overview, bridge architecture, results, installation, run commands, training commands, licensing, limitations, and acknowledgements.
+- `README_UPSTREAM.md` - original upstream NatureLM-audio README.
+- `scripts/bridge_caption.py` - NatureLM caption to GPT-OSS-20B bridge.
+- `scripts/bridge_with_context.py` - NatureLM caption plus hybrid cat-context classifier bridge.
+- `scripts/bridge_multiquery.py` - multi-query NatureLM bridge with classifier probabilities and GPT-OSS-20B reasoning.
+- `scripts/train_context_classifier.py` - MLP classifier training for mean, stats, and hybrid variants.
+- `scripts/cross_validate.py` and `scripts/sweep_features.py` - cross-validation and hyperparameter sweep utilities.
+- `scripts/sara_recorder.py` - interactive per-cat corpus collection tool described in the README.
+
+## FAQ
+
+### What is naturelm-cats?
+
+`naturelm-cats` is a cat-audio research fork that layers cat-specific classifier and GPT-OSS-20B bridge workflows on top of NatureLM-audio.
+
+### What contexts does the classifier predict?
+
+The classifier predicts the three CatMeows contexts documented in the README: brushing, isolation, and waiting-for-food.
+
+### Does this repository change upstream NatureLM-audio code?
+
+The README says nothing in `NatureLM/` is modified; the project is additive through scripts and documentation around the upstream model.
+
+### What accuracy should be quoted?
+
+Quote the README's reported 82.2% 5-fold stratified cross-validation accuracy for the hybrid BEATs-stats plus classical feature classifier. Do not present that number as a general cat-language accuracy or as performance on arbitrary out-of-distribution audio.
+
+### Is this ready for commercial use?
+
+Do not infer commercial permission from this repository alone. The README states that NatureLM-audio model weights are CC-BY-NC-SA 4.0 and that the derivative trained classifier inherits the non-commercial restriction.
+
+### Does this require gated model access?
+
+Yes. The README requires Hugging Face access to `meta-llama/Meta-Llama-3.1-8B-Instruct` for NatureLM-audio's Llama backbone.
+
+## Non-Inference Caveats
+
+- This file is documentation metadata only. It does not change model code, classifier scripts, model weights, datasets, benchmark numbers, Hugging Face access requirements, or license terms.
+- Do not describe the classifier as understanding every cat vocalization. The README limits it to three CatMeows contexts and calls out out-of-distribution force-fitting.
+- Do not claim new accuracy, benchmark, throughput, or hardware results beyond the README-supported 82.2% CV and RTX 4070 Laptop / 32 tok/s wording.
+- Do not imply that NatureLM-audio weights, Llama 3.1, CatMeows, GPT-OSS-20B, or trained classifier artifacts all share one license. The README lists separate license constraints.
+- Do not run model downloads, gated Hugging Face access, audio inference, classifier training, or GPU benchmarks for documentation-only changes.
+
+## Suggested Citation
+
+When citing the upstream model, use the NatureLM-audio citation in `README_UPSTREAM.md` and reference this repository for the cat bridge and classifier scripts:
+
+```bibtex
+@software{naturelm_cats_2026,
+  title={naturelm-cats: Cat Vocalization Bridge for NatureLM-audio and GPT-OSS-20B},
+  author={Boudreaux, Scott and Elyan Labs},
+  year={2026},
+  url={https://github.com/Scottcjn/naturelm-cats}
+}
+```
